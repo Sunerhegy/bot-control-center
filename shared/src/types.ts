@@ -203,7 +203,7 @@ export interface OptionsFrom {
 
 // Basis aller Feldtypen. Feldtypen sind offen (string), damit neue Typen kein Breaking Change sind.
 export interface FieldDef {
-  key: string;                     // Pfad im Settings-Objekt, Punkt-getrennt (z.B. clan_war.enabled)
+  key: string;                     // Pfad im Settings-Objekt, Punkt-getrennt (z.B. daily_event.enabled)
   type: string;
   label: string;
   description?: string;

@@ -26,15 +26,16 @@ Bot Control Center is a Windows desktop app that installs, starts and supervises
 
 ## How it works
 
-```text
- bot (any language) ──WebSocket──▶ hub (Node.js) ◀──HTTP/WS── app window (React in Electron)
-        ▲                              │   ▲
-        │ settings, commands           │   └── watchdog (heartbeats, rules, Ollama)
-        └──────────────────────────────┘
-                     vault folder: manifest.yaml · settings-schema.yaml · accounts · logs · setup state
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/architecture.svg" />
+    <img src=".sunerhegy/architecture-light.svg" alt="Diagram: the control center reads the vault and runs the bots, the bots play the games, a separate watchdog checks the control center and every bot and escalates in four steps" width="100%" />
+  </picture>
+</p>
 
 Each bot connects to the hub and reports its state, live image, logs and questions. The hub reads the bot's manifest from the vault and builds the tile, the settings form, the flow graph and the setup assistant from it. Setup checks are plain commands: exit code 0 means done, and the last line of output is shown to the user.
+
+The watchdog is not in the data path. It runs as its own service and checks every running bot every 90 seconds: silent for too long, stuck in a loop, the same warning again and again. It answers with one action from a fixed list (restart, pause, resume, report), checks afterwards whether the problem is gone, and escalates if it isn't. It never runs code from the model and never starts a bot that you stopped.
 
 | Part | Built with |
 |:--|:--|

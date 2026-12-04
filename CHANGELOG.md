@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+### Added
+- README: architecture diagram that shows the watchdog as a separate service that checks the control center and every bot (English and German).
+
+### Changed
+- Neutral example names in the self-test, log format and setting-path samples.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

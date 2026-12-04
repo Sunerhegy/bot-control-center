@@ -300,7 +300,7 @@ class DashboardLink:
         return self.values
 
     def get(self, key: str, default: Any = None) -> Any:
-        """Einstellung per Punkt-Pfad, z.B. link.get('clan_war.enabled')."""
+        """Einstellung per Punkt-Pfad, z.B. link.get('daily_event.enabled')."""
         return get_path(self.values, key, default)
 
     # ------------------------------------------------------------------ Verbindungen

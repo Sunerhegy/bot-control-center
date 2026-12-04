@@ -26,15 +26,16 @@ Bot Control Center ist eine Desktop-App für Windows, die Spiele-Bots installier
 
 ## So funktioniert es
 
-```text
- Bot (beliebige Sprache) ──WebSocket──▶ Hub (Node.js) ◀──HTTP/WS── App-Fenster (React in Electron)
-        ▲                                   │   ▲
-        │ Einstellungen, Befehle            │   └── Watchdog (Heartbeats, Regeln, Ollama)
-        └───────────────────────────────────┘
-                     Vault-Ordner: manifest.yaml · settings-schema.yaml · Accounts · Logs · Einrichtungsstand
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".sunerhegy/architecture-de.svg" />
+    <img src=".sunerhegy/architecture-de-light.svg" alt="Grafik: Das Control Center liest die Vault und steuert die Bots, die Bots spielen, ein eigener Watchdog prüft Control Center und jeden Bot und eskaliert in vier Stufen" width="100%" />
+  </picture>
+</p>
 
 Jeder Bot verbindet sich mit dem Hub und meldet Zustand, Live-Bild, Logs und Fragen. Der Hub liest das Manifest des Bots aus dem Vault und baut daraus Kachel, Einstellungsformular, Ablaufgrafik und Einrichtungs-Assistenten. Prüfungen im Assistenten sind einfache Befehle: Exitcode 0 heißt erledigt, die letzte Ausgabezeile sieht der Nutzer.
+
+Der Watchdog hängt nicht im Datenweg. Er läuft als eigener Dienst und prüft alle 90 Sekunden jeden laufenden Bot: zu lange still, in einer Schleife, immer dieselbe Warnung. Er antwortet mit genau einer Aktion aus einer festen Liste (Neustart, Pause, Fortsetzen, Melden), prüft danach, ob das Problem weg ist, und eskaliert sonst. Code aus dem Modell führt er nie aus, und einen von dir gestoppten Bot startet er nie.
 
 | Teil | Technik |
 |:--|:--|

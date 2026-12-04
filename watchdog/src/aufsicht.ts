@@ -5,7 +5,7 @@
 //  1. Von der KI pausierte Bots nach Ablauf wieder fortsetzen (nur eigene Pausen, nie die des Nutzers).
 //  2. Nachprüfung nach einem Eingriff (`pruef_s`): Symptom weg? → im Wissensspeicher als geprüft merken, sonst L3.
 //  3. Feste Erkennung (ohne KI): lange still, Endlosschleife, viele Hänger-Warnungen. Normale Wiederholungen
-//     (rules.yaml → aufsicht.normal, z.B. Elixier-Zeilen im Match) zählen nicht.
+//     (rules.yaml → aufsicht.normal, z.B. Energie-Zeilen im Match) zählen nicht.
 //  4. Bei einem Symptom: geprüfte Lösung aus wissen.json – sonst Ollama mit Logs + Zustand + Spielbild + Daueraufträgen.
 //     Antwort = genau eine Aktion aus der Whitelist (nichts | neustart | pause | weiter | modus | melden), danach feste
 //     Sicherheitsprüfung (shared/src/ki.ts → pruefeEingriff).

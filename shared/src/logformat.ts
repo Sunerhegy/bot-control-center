@@ -1,6 +1,6 @@
 // Format der Tages-Logs logs/{acc}_{date}.md
 // Eine Zeile pro Ereignis, in Obsidian lesbar:
-//   - 14:03:12 | info | match_won | clan_war | n_clan_war | Sieg 2:1, +30 Pokale
+//   - 14:03:12 | info | match_won | daily_event | n_daily_event | Sieg 2:1, +30 Pokale
 //     Zeit     | Level| Aktion    | Modus    | Loop-Node  | Nachricht
 import type { LogEntry } from './types';
 

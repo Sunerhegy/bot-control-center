@@ -75,10 +75,10 @@ ok(sch.sections[0].fields[0].type === 'toggle' && iss.length === 0, 'Feldtyp "bo
 // ---- Ollama-Watchdog: Erkennung + feste Sicherheitsregeln
 const jetzt = Date.now();
 const L = (m: string, i: number) => ({ ts: new Date(jetzt - (12 - i) * 5000).toISOString(), level: 'info', action: 'x', message: m }) as LogEntry;
-const elixier = Array.from({ length: 12 }, (_, i) => L(`IDLE elixir=${i % 10} hand=['zap']`, i));
-ok(symptomFinden(elixier, jetzt, 'running')?.art === 'schleife', 'Aufsicht: 12 gleiche Zeilen = Schleife');
-ok(symptomFinden(elixier, jetzt, 'running', [/^IDLE elixir=/i]) === null, 'Aufsicht: normale Wiederholung (rules.yaml normal) zählt nicht');
-ok(symptomFinden([...elixier.slice(0, 11), L('AUTHENTIFIZIERUNG: Code eingeben', 11)], jetzt, 'running') === null, 'Aufsicht: Code-Abfrage nie anfassen');
+const energie = Array.from({ length: 12 }, (_, i) => L(`IDLE energy=${i % 10} hand=['spark']`, i));
+ok(symptomFinden(energie, jetzt, 'running')?.art === 'schleife', 'Aufsicht: 12 gleiche Zeilen = Schleife');
+ok(symptomFinden(energie, jetzt, 'running', [/^IDLE energy=/i]) === null, 'Aufsicht: normale Wiederholung (rules.yaml normal) zählt nicht');
+ok(symptomFinden([...energie.slice(0, 11), L('AUTHENTIFIZIERUNG: Code eingeben', 11)], jetzt, 'running') === null, 'Aufsicht: Code-Abfrage nie anfassen');
 const acc = v.listAccounts('demo-game')[0].id;
 ok(!pruefeEingriff(v, 'demo-game', acc, 'neustart', 'stopped', { vonKi: true }).ok, 'KI startet nie einen gestoppten Bot');
 ok(!pruefeEingriff(v, 'demo-game', acc, 'stopp', 'running', { vonKi: true }).ok, 'KI stoppt nie selbst');
