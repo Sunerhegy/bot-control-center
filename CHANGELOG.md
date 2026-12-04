@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-04
+
+### Added
+- First public release.
+- Empty dashboard that fills itself: every bot installer adds its tile, uninstalling removes it again.
+- Setup assistant (`manifest.setup`): ordered steps with checks, one-click actions, live view and an "Ask the AI" button; a bot can only start once its setup is complete.
+- `setup_helfer.py` with 15 ready-made checks and actions (Steam, MuMu Player instances, Google sign-in, Play Store, app install, screenshots).
+- Bot generator `npm run new-bot` with templates for Android (MuMu + Play Store), Steam and empty bots, including installer, uninstaller and English texts.
+- Local Ollama watchdog with escalation levels L1–L4 and a chat that knows the setup progress.
+- German and English interface.
+- Installer for Windows (`Install.bat`) that never overwrites a foreign shortcut with the same name.

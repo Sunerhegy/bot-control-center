@@ -1,0 +1,20 @@
+schema_version: 1
+game: __ID__
+name: just_play
+label: Just Play
+description: "Spielt mit den Standardwerten."
+highlights: [allgemein.tempo, allgemein.pause_s]
+values:
+  allgemein:
+    tempo: normal
+    pause_s: 5
+mode_loop:
+  start: start
+  nodes:
+    - { id: start, label: Start, kind: start }
+    - { id: spielen, label: Spielen, kind: mode, mode: spielen }
+    - { id: pause, label: Pause, kind: wait }
+  edges:
+    - { from: start, to: spielen }
+    - { from: spielen, to: pause }
+    - { from: pause, to: spielen }

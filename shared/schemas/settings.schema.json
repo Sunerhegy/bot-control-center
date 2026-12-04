@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/settings.schema.json",
+  "title": "<spiel>/settings/<acc>.yaml",
+  "description": "User-Einstellungen eines Accounts. Geschrieben vom Dashboard, gelesen vom Bot.",
+  "type": "object",
+  "required": ["schema_version", "game", "account", "active_profile", "values"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "game": { "type": "string" },
+    "account": { "type": "string" },
+    "active_profile": { "type": "string", "description": "custom oder Preset-Name (z.B. just_play)" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "values": {
+      "type": "object",
+      "description": "Verschachtelte Werte, Keys = field.key (Punkte = Ebenen).",
+      "$comment": "toggle=bool | dropdown=string | multi-select=string[] | number=number | text=string | time-range={from,to} | schedule={mode,every,unit,cron,times} | ordered-list=[{id,enabled,...item_fields}] | *-picker=string|string[] | condition-builder=[{id,match,when:[{subject,op,value}],then:{action,value},else}]"
+    },
+    "mode_loop": { "$ref": "#/$defs/mode_loop" }
+  },
+  "$defs": {
+    "mode_loop": {
+      "type": "object",
+      "description": "Bot-Schleife für die Flow-Ansicht (N8N-artig)",
+      "required": ["start", "nodes", "edges"],
+      "properties": {
+        "start": { "type": "string" },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" }, "label": { "type": "string" },
+              "kind": { "enum": ["start", "mode", "action", "check", "wait", "end"] },
+              "mode": { "type": "string" }, "description": { "type": "string" }, "params": { "type": "object" },
+              "pos": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" } } }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string" }, "to": { "type": "string" },
+              "kind": { "enum": ["next", "if", "else"] }, "when": { "type": "string" }, "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

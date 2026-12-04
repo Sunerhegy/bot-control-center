@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/ws-message.schema.json",
+  "title": "WebSocket-Nachricht (Protokoll v1)",
+  "description": "Gilt für Bot<->Hub, Hub<->UI, Bot<->Watchdog und Watchdog<->Hub. Details: docs/WS-PROTOKOLL.md",
+  "type": "object",
+  "required": ["type", "payload"],
+  "properties": {
+    "v": { "const": 1 },
+    "type": {
+      "enum": [
+        "hello", "welcome",
+        "state_update", "log_event", "error", "question", "screenshot", "command", "answer",
+        "heartbeat", "session_report", "db_diff",
+        "watchdog_alert", "watchdog_question", "watchdog_action", "watchdog_status", "watchdog_ack", "case_resolved",
+        "vault_changed", "bot_connection", "hub_status"
+      ]
+    },
+    "ts": { "type": "string", "format": "date-time" },
+    "id": { "type": "string" },
+    "reply_to": { "type": "string" },
+    "source": { "$ref": "#/$defs/endpoint" },
+    "target": { "$ref": "#/$defs/endpoint" },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "command" } } },
+      "then": { "properties": { "payload": {
+        "type": "object", "required": ["action"],
+        "properties": {
+          "action": { "enum": ["start", "stop", "pause", "resume", "force_task", "restart", "reload_settings"] },
+          "task": { "type": "string" }, "profile": { "type": "string" }, "reason": { "type": "string" },
+          "requested_by": { "enum": ["user", "watchdog"] }
+        } } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "log_event" } } },
+      "then": { "properties": { "payload": {
+        "type": "object", "required": ["game", "account", "level", "message"],
+        "properties": {
+          "game": { "type": "string" }, "account": { "type": "string" },
+          "level": { "enum": ["debug", "info", "warn", "error"] },
+          "action": { "type": "string" }, "mode": { "type": "string" }, "node_id": { "type": "string" },
+          "message": { "type": "string" }
+        } } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "watchdog_alert" } } },
+      "then": { "properties": { "payload": {
+        "type": "object", "required": ["id", "level", "code", "title", "message"],
+        "properties": {
+          "level": { "enum": [1, 2, 3, 4] }, "code": { "type": "string" },
+          "title": { "type": "string" }, "message": { "type": "string" },
+          "game": { "type": "string" }, "account": { "type": "string" },
+          "action_taken": { "enum": ["retry", "restart", "notify", "case"] }, "case_id": { "type": "string" }
+        } } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "screenshot" } } },
+      "then": { "properties": { "payload": {
+        "type": "object", "required": ["game", "account"],
+        "properties": { "path": { "type": "string" }, "data_url": { "type": "string" } }
+      } } }
+    }
+  ],
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["bot", "hub", "watchdog", "ui"] },
+        "game": { "type": "string" },
+        "account": { "type": "string" }
+      }
+    }
+  }
+}

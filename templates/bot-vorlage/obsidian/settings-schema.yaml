@@ -1,0 +1,26 @@
+schema_version: 1
+game: __ID__
+sections:
+  - id: allgemein
+    label: Allgemein
+    icon: "⚙️"
+    description: Grundverhalten des Bots.
+    fields:
+      - key: allgemein.reihenfolge
+        type: ordered-list
+        label: Reihenfolge der Modi
+        items_from: { source: modes }
+        allow_disable: true
+        default:
+          - { id: spielen, enabled: true }
+          - { id: pause, enabled: true }
+      - key: allgemein.tempo
+        type: dropdown
+        label: Tempo
+        default: normal
+        options:
+          - { value: langsam, label: Langsam }
+          - { value: normal, label: Normal }
+          - { value: schnell, label: Schnell }
+      - { key: allgemein.pause_s, type: number, label: Pause zwischen Runden, default: 5, min: 0, max: 600, unit: s }
+__EXTRA_FIELDS__

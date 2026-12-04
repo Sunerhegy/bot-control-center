@@ -1,0 +1,68 @@
+schema_version: 1
+game: demo-game
+sections:
+  - id: allgemein
+    label: Allgemein
+    icon: "⚙️"
+    description: Grundverhalten des Simulators.
+    fields:
+      - key: allgemein.reihenfolge
+        type: ordered-list
+        label: Reihenfolge der Modi
+        items_from: { source: modes }
+        allow_disable: true
+        default:
+          - { id: quests, enabled: true }
+          - { id: arena, enabled: true }
+          - { id: event, enabled: false }
+      - { key: allgemein.aktiv, type: toggle, label: Bot aktiv, default: true }
+      - key: allgemein.tempo
+        type: dropdown
+        label: Tempo
+        default: normal
+        options:
+          - { value: langsam, label: Langsam }
+          - { value: normal, label: Normal }
+          - { value: schnell, label: Schnell }
+      - key: allgemein.modi_extra
+        type: multi-select
+        label: Zusätzliche Modi
+        options_from: { source: modes }
+        default: []
+      - { key: allgemein.pause_s, type: number, label: Pause zwischen Runden, default: 5, min: 0, max: 600, unit: s }
+      - { key: allgemein.zeitfenster_aktiv, type: toggle, label: Nur in einem Zeitfenster spielen, default: false }
+      - key: allgemein.zeitfenster
+        type: time-range
+        label: Spielzeit
+        default: { from: "08:00", to: "23:00" }
+        visible_if: { field: allgemein.zeitfenster_aktiv, truthy: true }
+      - key: allgemein.zeitplan
+        type: schedule
+        label: Quests prüfen
+        modes: [interval, times]
+        default: { mode: interval, every: 30, unit: min }
+      - { key: allgemein.notiz, type: text, label: Notiz, default: "", placeholder: "frei wählbar" }
+      - { key: allgemein.beschreibung, type: textarea, label: Beschreibung, default: "" }
+  - id: team
+    label: Team
+    icon: "🛡️"
+    collapsed: true
+    fields:
+      - { key: team.truppen, type: troop-picker, label: Truppen, source: troops, multiple: true, max_items: 3, default: [] }
+      - { key: team.karten, type: card-picker, label: Karten, source: cards, multiple: true, default: [] }
+      - { key: team.einheiten, type: entity-picker, label: Weitere Einheiten, source: troops, multiple: true, default: [] }
+  - id: regeln
+    label: Regeln
+    icon: "🧠"
+    collapsed: true
+    fields:
+      - key: regeln.liste
+        type: condition-builder
+        label: Wenn – dann
+        allow_else: true
+        max_rules: 5
+        subjects:
+          - { id: energie, label: Energie, type: number }
+          - { id: sieg, label: Letzte Runde gewonnen, type: boolean }
+        actions_from: { source: modes }
+        default: []

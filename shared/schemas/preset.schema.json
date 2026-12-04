@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/preset.schema.json",
+  "title": "presets/<spiel>_<name>.yaml",
+  "description": "Voreinstellung, z.B. just_play. Gleiche Wertform wie settings.values.",
+  "type": "object",
+  "required": ["schema_version", "game", "name", "label", "values"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "game": { "type": "string" },
+    "name": { "type": "string" },
+    "label": { "type": "string" },
+    "description": { "type": "string" },
+    "highlights": { "type": "array", "items": { "type": "string" }, "description": "Settings-Keys, die im Just-Play-Tab angezeigt werden" },
+    "values": { "type": "object" },
+    "mode_loop": { "$ref": "settings.schema.json#/$defs/mode_loop" }
+  }
+}

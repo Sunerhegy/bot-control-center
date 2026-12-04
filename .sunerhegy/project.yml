@@ -1,0 +1,12 @@
+# Project card for the Sunerhegy GitHub profile (public). English only, nothing private.
+name: Bot Control Center
+slug: bot-control-center
+category: game-automation
+tagline: One app to install, start, watch and supervise every game bot.
+highlights:
+  - Setup assistant guides users from emulator to first start
+  - Local LLM watchdog (Ollama) with 4 escalation levels
+  - New bot with installer in one command (npm run new-bot)
+tech: [ts, react, electron, nodejs, python]
+status: active
+order: 1

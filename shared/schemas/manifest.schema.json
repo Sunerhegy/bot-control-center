@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/manifest.schema.json",
+  "title": "<spiel>/manifest.yaml",
+  "description": "Registriert ein Spiel. Liegt ein Ordner mit manifest.yaml im Vault-Bereich, erscheint das Spiel im Startscreen.",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "bot", "settings_schema", "data_sources"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*$", "description": "= Ordnername" },
+    "name": { "type": "string" },
+    "icon": { "type": "string", "description": "Emoji oder Dateipfad relativ zum Spielordner (svg/png)" },
+    "color": { "type": "string", "description": "Akzentfarbe, z.B. #3b82f6" },
+    "description": { "type": "string" },
+    "game_package": { "type": "string" },
+    "bot": {
+      "type": "object",
+      "required": ["protocol_version"],
+      "properties": {
+        "version": { "type": "string" },
+        "protocol_version": { "type": "integer", "const": 1 },
+        "compatible_schemas": {
+          "type": "object",
+          "description": "Welche schema_versionen die Bot-KI lesen/schreiben kann (Dashboard warnt bei Mismatch)",
+          "additionalProperties": { "type": "array", "items": { "type": "integer" } }
+        },
+        "heartbeat_interval_s": { "type": "number", "default": 10 },
+        "launch": {
+          "type": "object",
+          "required": ["command"],
+          "description": "Platzhalter: {node} {bots_path} {game} {account} {vault} {profile} {config}",
+          "properties": {
+            "command": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "cwd": { "type": "string" },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "just_play": { "type": "boolean" }, "custom": { "type": "boolean" }, "live_control": { "type": "boolean" },
+        "history": { "type": "boolean" }, "debug": { "type": "boolean" }, "flow": { "type": "boolean" }
+      }
+    },
+    "settings_schema": { "type": "string", "default": "settings-schema.yaml" },
+    "data_sources": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Name -> Datei, z.B. cards: data/cards.md" },
+    "presets": { "type": "array", "items": { "type": "string" } },
+    "force_tasks": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "label"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "description": { "type": "string" } } }
+    },
+    "status_metrics": {
+      "type": "array",
+      "items": { "type": "object", "required": ["key", "label"], "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "unit": { "type": "string" }, "goal_key": { "type": "string" } } }
+    },
+    "watchdog": {
+      "type": "object",
+      "properties": {
+        "heartbeat_timeout_s": { "type": "number", "default": 35 },
+        "stuck_after_s": { "type": "number", "default": 300 },
+        "no_progress_after_s": { "type": "number", "default": 1800 },
+        "progress_keys": { "type": "array", "items": { "type": "string" } },
+        "max_restarts_per_hour": { "type": "integer", "default": 3 }
+      }
+    },
+    "emulator": { "type": "object", "properties": { "adapter": { "type": "string" }, "package": { "type": "string" } } },
+    "setup": {
+      "type": "object",
+      "description": "Einrichtungs-Assistent: Schritte, durch die das Dashboard den Nutzer vor dem ersten Start führt (docs/EIGENE-BOTS.md)",
+      "required": ["steps"],
+      "properties": {
+        "intro": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "kind": { "enum": ["auto", "manual", "input"] },
+              "command": { "type": "string", "description": "Standard: bot.launch.command. Platzhalter wie bot.launch + {shared} {python} {out}" },
+              "check": { "type": "array", "items": { "type": "string" }, "description": "Exitcode 0 = erledigt" },
+              "run": { "type": "array", "items": { "type": "string" }, "description": "automatische Aktion" },
+              "open": { "type": "string", "description": "Link/URI für den Knopf „Öffnen“" },
+              "open_label": { "type": "string" },
+              "screenshot": { "type": "array", "items": { "type": "string" }, "description": "Live-Bild, {out} = PNG-Datei" },
+              "field": { "type": "object", "required": ["key"], "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "placeholder": { "type": "string" }, "type": { "enum": ["text", "number"] } } },
+              "confirm_label": { "type": "string" },
+              "optional": { "type": "boolean" },
+              "poll_s": { "type": "number" },
+              "timeout_s": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

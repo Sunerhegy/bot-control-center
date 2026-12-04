@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+/* Gestaltung: Leitstand / Stellwerk. Graue Schalttafeln, Farbe nur als Signal mit Bedeutung.
+   Die Tailwind-Paletten werden hier umgebogen, damit alle Ansichten dieselben Töne nutzen:
+   slate = Graphit-Rampe, sky = Akzent (Blau aus dem App-Icon), emerald/amber/rose = gedämpfte Signalfarben. */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+
+  --color-slate-50: #f5f5f5;
+  --color-slate-100: #ededed;
+  --color-slate-200: #dcdcdf;
+  --color-slate-300: #c2c2c6;
+  --color-slate-400: #a1a1a6;
+  --color-slate-500: #85858b;
+  --color-slate-600: #626268;
+  --color-slate-700: #333336;
+  --color-slate-800: #29292c;
+  --color-slate-900: #19191b;
+  --color-slate-950: #141415;
+
+  --color-sky-200: #c6e3f2;
+  --color-sky-300: #9fd0ea;
+  --color-sky-400: #6fb9e2;
+  --color-sky-500: #4aa3d6;
+  --color-sky-600: #2a7fb3;
+  --color-sky-700: #22678f;
+  --color-sky-900: #15324a;
+  --color-sky-950: #10222f;
+
+  --color-emerald-200: #b5e6cb;
+  --color-emerald-300: #8fd9b3;
+  --color-emerald-400: #4cc38a;
+  --color-emerald-500: #3aa876;
+  --color-emerald-600: #2f8a61;
+  --color-emerald-700: #276f4f;
+  --color-emerald-900: #173324;
+  --color-emerald-950: #10231a;
+
+  --color-amber-200: #ecd8a4;
+  --color-amber-300: #e3c477;
+  --color-amber-400: #d9ad52;
+  --color-amber-500: #c89636;
+  --color-amber-600: #a67b26;
+  --color-amber-700: #85631f;
+  --color-amber-900: #3a2c12;
+  --color-amber-950: #281f0e;
+
+  --color-orange-300: #e8b07a;
+  --color-orange-400: #dc9556;
+  --color-orange-500: #cf7f3d;
+
+  --color-rose-200: #f2bcbe;
+  --color-rose-300: #ec9497;
+  --color-rose-400: #e86f73;
+  --color-rose-500: #e5484d;
+  --color-rose-600: #c63e43;
+  --color-rose-700: #a33337;
+  --color-rose-900: #4a1c1e;
+  --color-rose-950: #2c1415;
+
+  /* Rückfragen an den Nutzer: gleiche Familie wie der Akzent, kein eigenes Lila */
+  --color-fuchsia-200: #c6e3f2;
+  --color-fuchsia-300: #9fd0ea;
+  --color-fuchsia-400: #6fb9e2;
+  --color-fuchsia-500: #4aa3d6;
+  --color-fuchsia-600: #2a7fb3;
+  --color-fuchsia-700: #22678f;
+  --color-fuchsia-900: #15324a;
+  --color-fuchsia-950: #10222f;
+
+  --color-violet-400: #a1a1a6;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-slate-950 text-slate-200 antialiased;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Zahlen in festen Spalten, damit Kennzahlen beim Hochzählen nicht springen */
+@layer components {
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+/* Haarlinien: Textfarbe mit 8 % Deckkraft */
+/* In @layer components, damit gezielte Randfarben (border-rose-500/30 ...) gewinnen */
+@layer components {
+  .hairline { border-color: rgb(237 237 237 / 0.08); }
+}
+
+* { transition-timing-function: var(--ease-out); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-slate-700 rounded-full; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+input, select, textarea {
+  @apply bg-slate-900 border rounded-lg px-2 py-1 text-sm text-slate-100 outline-none transition-colors duration-150;
+  border-color: rgb(237 237 237 / 0.1);
+}
+input:focus, select:focus, textarea:focus { @apply border-sky-500; }
+input[type="checkbox"] { @apply w-4 h-4 p-0 accent-sky-500; }
+:focus-visible { outline: 2px solid var(--color-sky-500); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+
+.react-flow__attribution { display: none; }
+.react-flow { --xy-background-color: transparent; }
+.react-flow__edge-textbg { fill: #19191b; }
+.react-flow__edge-text { fill: #a1a1a6; font-size: 12px; }
+.react-flow__edge-path { stroke: #626268; }
+.react-flow__controls button { @apply bg-slate-900 border-slate-800 text-slate-300; fill: #c2c2c6; }
+
+/* Aktiver Ablauf-Schritt: leuchtet ruhig wie ein Signal, ohne Blinken */
+.node-active { box-shadow: 0 0 0 1px var(--color-emerald-400), inset 0 1px 0 rgb(255 255 255 / 0.08); }
+
+/* horizontale Tab-Leiste ohne sichtbaren Scrollbalken */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

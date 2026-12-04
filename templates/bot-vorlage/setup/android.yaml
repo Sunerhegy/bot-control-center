@@ -1,0 +1,54 @@
+setup:
+  intro: "Der Assistent richtet alles ein, was __NAME__ braucht: Android-Emulator, Google-Konto, das Spiel und dein Spielkonto."
+  steps:
+    - id: emulator
+      title: Android-Emulator (MuMu Player) installieren
+      description: "Der Bot spielt in einem Android-Emulator auf deinem PC. Öffne die offizielle Seite, lade den **MuMu Player** herunter und installiere ihn.\n\nDas Dashboard erkennt die Installation automatisch."
+      command: "{python}"
+      check: ["{shared}/setup_helfer.py", "mumu"]
+      open: "https://www.mumuplayer.com/"
+      open_label: MuMu-Seite öffnen
+      poll_s: 5
+    - id: instanz
+      title: Emulator-Instanz wählen
+      kind: input
+      description: "Im MuMu Player kann es mehrere Instanzen geben (Multi-Instanz-Manager). Für den Anfang reicht **0**."
+      field: { key: emulator.instanz, label: Instanz-Nummer, placeholder: "0", type: number }
+      command: "{python}"
+      check: ["{shared}/setup_helfer.py", "mumu-instanz", "{setting:emulator.instanz}"]
+    - id: starten
+      title: Emulator starten
+      description: Das Dashboard startet die Instanz und wartet, bis Android bereit ist.
+      kind: auto
+      command: "{python}"
+      run: ["{shared}/setup_helfer.py", "mumu-start", "{setting:emulator.instanz}"]
+      check: ["{shared}/setup_helfer.py", "mumu-laeuft", "{setting:emulator.instanz}"]
+    - id: google
+      title: Im Play Store mit Google anmelden
+      kind: manual
+      description: "Öffne den Play Store im Emulator und melde dich mit deinem **Google-Konto** an.\n\nNoch kein Konto? Wähle dort **Konto erstellen** – das geht kostenlos in ein paar Minuten.\n\nSobald die Anmeldung fertig ist, geht es automatisch weiter."
+      command: "{python}"
+      run: ["{shared}/setup_helfer.py", "app-start", "{setting:emulator.instanz}", "com.android.vending"]
+      run_label: Play Store im Emulator öffnen
+      check: ["{shared}/setup_helfer.py", "google-konto", "{setting:emulator.instanz}"]
+      screenshot: ["{shared}/setup_helfer.py", "bild", "{setting:emulator.instanz}", "{out}"]
+      confirm_label: Ich bin angemeldet
+    - id: spiel
+      title: __NAME__ installieren
+      kind: manual
+      description: "Das Dashboard öffnet die Seite des Spiels im Play Store. Tippe auf **Installieren** und warte, bis der Download fertig ist."
+      command: "{python}"
+      run: ["{shared}/setup_helfer.py", "play-store", "{setting:emulator.instanz}", "__PAKET__"]
+      run_label: Spiel im Play Store öffnen
+      check: ["{shared}/setup_helfer.py", "app", "{setting:emulator.instanz}", "__PAKET__"]
+      screenshot: ["{shared}/setup_helfer.py", "bild", "{setting:emulator.instanz}", "{out}"]
+      poll_s: 8
+    - id: konto
+      title: Spielkonto einrichten
+      kind: manual
+      description: "Starte das Spiel einmal selbst: Tutorial durchspielen, Namen wählen und – falls angeboten – das Spielkonto mit deinem Google-Konto oder der Spiel-ID verbinden, damit dein Fortschritt gesichert ist.\n\nDanach das Spiel offen lassen und hier bestätigen."
+      command: "{python}"
+      run: ["{shared}/setup_helfer.py", "app-start", "{setting:emulator.instanz}", "__PAKET__"]
+      run_label: Spiel starten
+      screenshot: ["{shared}/setup_helfer.py", "bild", "{setting:emulator.instanz}", "{out}"]
+      confirm_label: Spielkonto ist fertig

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/settings-schema.schema.json",
+  "title": "<spiel>/settings-schema.yaml",
+  "description": "Beschreibt die Custom-Einstellungen eines Spiels. Das Dashboard rendert daraus generisch die UI.",
+  "type": "object",
+  "required": ["schema_version", "game", "sections"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "game": { "type": "string" },
+    "defaults": { "type": "object", "description": "Zusätzliche Default-Werte" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "fields"],
+        "properties": {
+          "id": { "type": "string" }, "label": { "type": "string" }, "description": { "type": "string" },
+          "icon": { "type": "string" }, "collapsed": { "type": "boolean" },
+          "visible_if": { "$ref": "#/$defs/condition" },
+          "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "description": "Sichtbarkeit: {field, equals|not_equals|in|truthy} oder {all:[...]} / {any:[...]}",
+      "properties": {
+        "field": { "type": "string" }, "equals": {}, "not_equals": {}, "in": { "type": "array" }, "truthy": { "type": "boolean" },
+        "all": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+        "any": { "type": "array", "items": { "$ref": "#/$defs/condition" } }
+      }
+    },
+    "option": {
+      "type": "object", "required": ["value", "label"],
+      "properties": { "value": { "type": "string" }, "label": { "type": "string" }, "description": { "type": "string" } }
+    },
+    "options_from": {
+      "type": "object", "required": ["source"],
+      "description": "Optionen dynamisch aus einer Datendatei (manifest.data_sources)",
+      "properties": {
+        "source": { "type": "string" }, "value_column": { "type": "string" }, "label_column": { "type": "string" },
+        "filter": { "type": "object" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["key", "type", "label"],
+      "properties": {
+        "key": { "type": "string", "description": "Punkt-Pfad im Settings-Objekt" },
+        "type": {
+          "type": "string",
+          "description": "Unbekannte Typen werden als Rohdaten-Editor angezeigt (vorwärtskompatibel)",
+          "examples": ["toggle", "dropdown", "multi-select", "number", "time-range", "schedule", "ordered-list",
+                       "troop-picker", "card-picker", "entity-picker", "text", "textarea", "condition-builder"]
+        },
+        "label": { "type": "string" }, "description": { "type": "string" }, "help": { "type": "string" },
+        "default": {}, "required": { "type": "boolean" },
+        "visible_if": { "$ref": "#/$defs/condition" }, "disabled_if": { "$ref": "#/$defs/condition" },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "options_from": { "$ref": "#/$defs/options_from" },
+        "min": { "type": "number" }, "max": { "type": "number" }, "step": { "type": "number" }, "unit": { "type": "string" },
+        "placeholder": { "type": "string" }, "pattern": { "type": "string" }, "max_length": { "type": "integer" },
+        "modes": { "type": "array", "items": { "enum": ["interval", "cron", "times", "days"] } },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "items_from": { "$ref": "#/$defs/options_from" },
+        "item_fields": { "type": "array", "items": { "$ref": "#/$defs/field" }, "description": "Felder pro Listeneintrag (ordered-list)" },
+        "allow_disable": { "type": "boolean" },
+        "source": { "type": "string", "description": "Datenquelle für *-picker" },
+        "multiple": { "type": "boolean" }, "ordered": { "type": "boolean" }, "max_items": { "type": "integer" },
+        "empty_hint": { "type": "string" }, "show_columns": { "type": "array", "items": { "type": "string" } },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "label", "type"],
+            "properties": {
+              "id": { "type": "string" }, "label": { "type": "string" }, "type": { "enum": ["number", "boolean", "enum", "text"] },
+              "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+              "options_from": { "$ref": "#/$defs/options_from" }, "unit": { "type": "string" }
+            }
+          }
+        },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "actions_from": { "$ref": "#/$defs/options_from" },
+        "allow_else": { "type": "boolean" }, "max_rules": { "type": "integer" }
+      }
+    }
+  }
+}

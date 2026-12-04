@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dashboard_schema": "bot-control-center/v1",
+  "supported": {
+    "manifest": [1],
+    "settings_schema": [1],
+    "settings": [1],
+    "state": [1],
+    "preset": [1],
+    "data": [1],
+    "account": [1],
+    "ws": [1],
+    "watchdog_case": [1]
+  },
+  "field_types": [
+    "toggle", "dropdown", "multi-select", "number", "time-range", "schedule",
+    "ordered-list", "troop-picker", "card-picker", "entity-picker", "text", "textarea",
+    "condition-builder"
+  ]
+}

@@ -1,0 +1,32 @@
+schema_version: 1
+id: __ID__
+name: __NAME__
+icon: "🤖"
+color: "#6366f1"
+description: "__NAME__ – Bot für das Bot Control Center."
+bot:
+  version: "0.1.0"
+  protocol_version: 1
+  heartbeat_interval_s: 10
+  compatible_schemas: { settings: [1], state: [1], preset: [1], data: [1] }
+  launch:
+    command: "{bots_path}/{game}/.venv/Scripts/python.exe"
+    cwd: "{bots_path}/{game}"
+    env: { PYTHONIOENCODING: utf-8 }
+    args: ["-u", "main.py", "--game", "{game}", "--account", "{account}", "--profile", "{profile}"]
+features: { just_play: true, custom: true, live_control: true, history: true, debug: true, flow: true }
+settings_schema: settings-schema.yaml
+data_sources:
+  modes: data/modes.md
+presets: [just_play]
+force_tasks:
+  - { id: spielen, label: Eine Runde spielen, description: Startet sofort eine Runde }
+status_metrics:
+  - { key: runden, label: Runden }
+watchdog:
+  heartbeat_timeout_s: 35
+  stuck_after_s: 600
+  no_progress_after_s: 1800
+  progress_keys: [runden]
+  max_restarts_per_hour: 3
+__SETUP__

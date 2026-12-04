@@ -1,0 +1,33 @@
+schema_version: 1
+id: demo-game
+name: Demo-Spiel
+icon: "🧪"
+color: "#22c55e"
+description: "Simulator ohne echtes Spiel: zeigt alle Funktionen des Dashboards (Start/Stopp, Live, Ablauf, Verlauf, Watchdog). Berührt weder Emulator noch Spiel."
+bot:
+  version: "1.0.0"
+  protocol_version: 1
+  heartbeat_interval_s: 10
+  compatible_schemas: { settings: [1], state: [1], preset: [1], data: [1] }
+  launch:
+    command: "{node}"
+    cwd: "{bots_path}/_sim"
+    args: ["{bots_path}/_sim/dist/fake-bot.cjs", "--game", "{game}", "--account", "{account}", "--profile", "{profile}"]
+features: { just_play: true, custom: true, live_control: true, history: true, debug: true, flow: true }
+settings_schema: settings-schema.yaml
+data_sources:
+  modes: data/modes.md
+  troops: data/troops.md
+  cards: data/cards.md
+presets: [just_play]
+force_tasks:
+  - { id: _sim_question, label: Testfrage stellen, description: Der Simulator stellt eine Frage an den Watchdog }
+status_metrics:
+  - { key: matches_played, label: Runden gespielt }
+  - { key: wins, label: Siege }
+watchdog:
+  heartbeat_timeout_s: 35
+  stuck_after_s: 600
+  no_progress_after_s: 1800
+  progress_keys: [matches_played]
+  max_restarts_per_hour: 3

@@ -1,0 +1,27 @@
+schema_version: 1
+game: demo-game
+name: just_play
+label: Just Play
+description: "Spielt die Modi der Reihe nach (simuliert)."
+highlights: [allgemein.reihenfolge, allgemein.tempo, allgemein.zeitfenster_aktiv]
+values:
+  allgemein:
+    reihenfolge:
+      - { id: quests, enabled: true }
+      - { id: arena, enabled: true }
+      - { id: event, enabled: false }
+    aktiv: true
+    tempo: normal
+    pause_s: 5
+mode_loop:
+  start: start
+  nodes:
+    - { id: start, label: Start, kind: start }
+    - { id: quests, label: Quests, kind: mode, mode: quests }
+    - { id: arena, label: Arena, kind: mode, mode: arena }
+    - { id: pause, label: Pause, kind: wait }
+  edges:
+    - { from: start, to: quests }
+    - { from: quests, to: arena }
+    - { from: arena, to: pause }
+    - { from: pause, to: quests }

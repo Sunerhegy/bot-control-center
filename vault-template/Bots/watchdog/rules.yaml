@@ -1,0 +1,20 @@
+# Watchdog-Regeln. Wird live neu geladen.
+schema_version: 1
+
+check_interval_s: 5
+
+escalation:
+  l1_retries: 2              # L1: so oft selbst erneut prüfen/anpingen, bevor L2
+  l2_restart: true           # L2: Bot neu starten erlaubt
+  l3_after_restarts: 2       # L3: Meldung ins Dashboard, wenn nach so vielen Neustarts (pro Stunde) keine Besserung
+  l4_unanswered_question_s: 30   # L4: Bot-Frage, die keine Regel beantwortet, nach X s als Fall an den User
+
+# Antworten, die der Watchdog selbst geben kann (bevor ein L4-Fall entsteht).
+# match = regulärer Ausdruck auf den Fragetext (Groß/Klein egal).
+answers:
+  - match: "verbindung.*(verloren|getrennt)"
+    answer: retry
+    note: Verbindungsabbruch – einfach erneut versuchen
+  - match: "update.*verfügbar"
+    answer: skip
+    note: Spiel-Updates nie selbst installieren – überspringen

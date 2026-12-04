@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bot-control-center/state.schema.json",
+  "title": "<spiel>/state/<acc>.json",
+  "description": "Live-Zustand eines Bots. Vom Bot geschrieben (und/oder per WS state_update gesendet).",
+  "type": "object",
+  "required": ["schema_version", "game", "account", "status", "updated_at"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "game": { "type": "string" },
+    "account": { "type": "string" },
+    "status": { "enum": ["running", "stopped", "error", "waiting", "paused", "starting", "question", "unknown"] },
+    "activity": { "type": "string", "description": "Kurztext: was macht der Bot gerade" },
+    "loop_node_id": { "type": ["string", "null"], "description": "Aktueller Node aus mode_loop (Flow-Ansicht)" },
+    "profile": { "type": "string" },
+    "pid": { "type": ["integer", "null"] },
+    "started_at": { "type": ["string", "null"], "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "heartbeat_at": { "type": ["string", "null"], "format": "date-time" },
+    "progress": { "type": "object", "description": "Zielfortschritt (Watchdog prüft manifest.watchdog.progress_keys)" },
+    "metrics": { "type": "object", "description": "Anzeige laut manifest.status_metrics" },
+    "last_error": {
+      "type": ["object", "null"],
+      "properties": { "at": { "type": "string" }, "message": { "type": "string" }, "screenshot": { "type": "string" } }
+    },
+    "question": {
+      "type": ["object", "null"],
+      "properties": { "id": { "type": "string" }, "text": { "type": "string" }, "options": { "type": "array", "items": { "type": "string" } } }
+    },
+    "screenshot": { "type": ["string", "null"], "description": "Letzter gespeicherter Screenshot, relativ zum Spielordner" },
+    "bot_version": { "type": "string" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "Der Assistent prüft Steam und das Spiel, bevor __NAME__ zum ersten Mal spielt.": "The assistant checks Steam and the game before __NAME__ plays for the first time.",
+ "Steam installieren": "Install Steam",
+ "Das Spiel läuft über Steam. Falls Steam fehlt: Seite öffnen, Steam installieren und anmelden.\n\nDas Dashboard erkennt die Installation automatisch.": "The game runs through Steam. If Steam is missing: open the page, install Steam and sign in.\n\nThe dashboard detects the installation automatically.",
+ "Steam-Seite öffnen": "Open Steam website",
+ "__NAME__ installieren": "Install __NAME__",
+ "Öffnet Steam direkt beim Spiel. Dort **Installieren** anklicken und warten, bis der Download fertig ist.": "Opens Steam right at the game. Click **Install** there and wait until the download has finished.",
+ "In Steam installieren": "Install in Steam",
+ "Spiel einmal starten": "Start the game once",
+ "Starte das Spiel einmal selbst, damit Steam alles fertig einrichtet (erster Start, Einstellungen). Danach wieder schließen.": "Start the game once yourself so Steam finishes setting everything up (first launch, settings). Then close it again.",
+ "Spiel starten": "Start game",
+ "Erledigt": "Done"
+}

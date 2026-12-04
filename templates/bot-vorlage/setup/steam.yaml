@@ -1,0 +1,24 @@
+setup:
+  intro: "Der Assistent prüft Steam und das Spiel, bevor __NAME__ zum ersten Mal spielt."
+  steps:
+    - id: steam
+      title: Steam installieren
+      description: "Das Spiel läuft über Steam. Falls Steam fehlt: Seite öffnen, Steam installieren und anmelden.\n\nDas Dashboard erkennt die Installation automatisch."
+      command: "{python}"
+      check: ["{shared}/setup_helfer.py", "steam"]
+      open: "https://store.steampowered.com/about/"
+      open_label: Steam-Seite öffnen
+    - id: spiel
+      title: __NAME__ installieren
+      description: "Öffnet Steam direkt beim Spiel. Dort **Installieren** anklicken und warten, bis der Download fertig ist."
+      command: "{python}"
+      check: ["{shared}/setup_helfer.py", "steam-app", "__STEAM_APPID__"]
+      open: "steam://install/__STEAM_APPID__"
+      open_label: In Steam installieren
+      poll_s: 10
+    - id: einmal
+      title: Spiel einmal starten
+      description: "Starte das Spiel einmal selbst, damit Steam alles fertig einrichtet (erster Start, Einstellungen). Danach wieder schließen."
+      open: "steam://rungameid/__STEAM_APPID__"
+      open_label: Spiel starten
+      confirm_label: Erledigt

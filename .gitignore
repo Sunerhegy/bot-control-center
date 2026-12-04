@@ -1,0 +1,35 @@
+# --- Sunerhegy base ---
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+logs/
+*.log
+screenshots/
+*.sqlite
+*.db
+.env
+.env.*
+*.local.*
+config.local.json
+push_topic*.txt
+*.bak*
+*_vor*.py
+*.orig
+CLAUDE.md
+AGENTS.md
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Bot Control Center ---
+dashboard-core/ui/dist/
+examples/_sim/dist/
+*.map
+# installed bots don't belong in the dashboard repo
+bots/*
+!bots/.gitkeep

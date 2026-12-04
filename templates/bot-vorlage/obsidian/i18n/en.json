@@ -1,0 +1,14 @@
+{
+ "__NAME__ – Bot für das Bot Control Center.": "__NAME__ – bot for the Bot Control Center.",
+ "Eine Runde spielen": "Play one round",
+ "Startet sofort eine Runde": "Starts a round right away",
+ "Runden": "Rounds",
+ "Allgemein": "General",
+ "Grundverhalten des Bots.": "Basic behaviour of the bot.",
+ "Reihenfolge der Modi": "Order of modes",
+ "Tempo": "Speed", "Langsam": "Slow", "Normal": "Normal", "Schnell": "Fast",
+ "Pause zwischen Runden": "Pause between rounds",
+ "Spielt mit den Standardwerten.": "Plays with the default values.",
+ "Spielen": "Play", "Pause": "Pause", "Kurz warten": "Wait a moment",
+ "Hauptkonto": "Main account"
+}
