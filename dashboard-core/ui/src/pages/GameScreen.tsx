@@ -6,7 +6,7 @@ import { ago, Badge, Button, Card, CompatList, effectiveStatus, Empty, ErrorBox,
 import { Icon } from '../components/icons';
 import { useAsync } from '../hooks';
 import { k, live, useLive, useVaultReload } from '../live';
-import { go } from '../router';
+import { go, href } from '../router';
 
 export function GameScreen({ game }: { game: string }) {
   const { data, error, loading, reload } = useAsync(() => api.game(game), [game]);
@@ -130,7 +130,17 @@ function AccountRowView({ game, row, detail }: { game: string; row: AccountRow; 
             <span className="text-slate-300 truncate">{state?.activity ?? '—'}</span>
           </div>
           <div className="text-xs text-slate-500">{state?.profile ? `${state.profile} · ` : ''}aktualisiert {ago(state?.updated_at)}</div>
-          {state?.question && <div className="text-xs text-sky-300 flex items-center gap-2"><Icon name="question" size={14} />{state.question.text}</div>}
+          {state?.question && (
+            <a href={href({ page: 'account', game, account: row.meta.id })}
+              onClick={(e) => { e.stopPropagation(); try { sessionStorage.setItem('bcc.zurFrage', `${game}/${row.meta.id}`); } catch { /* ohne Sprung */ } }}
+              title="Zur Frage springen und antworten"
+              className="mt-1.5 flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-950/40 px-2.5 py-1.5 text-xs hover:border-sky-400 hover:bg-sky-900/40 transition-colors duration-150">
+              <Icon name="question" size={14} className="text-sky-300 shrink-0" />
+              <span className="font-medium text-sky-200 shrink-0">Antwort nötig</span>
+              <span className="text-slate-200 truncate">{state.question.text}</span>
+              <span className="ml-auto shrink-0 text-sky-300">Antworten</span>
+            </a>
+          )}
           {state?.status === 'error' && state.last_error && <div className="text-xs text-rose-300 flex items-center gap-2"><Icon name="warn" size={14} />{state.last_error.message}</div>}
         </div>
         <div className="hidden lg:flex gap-8">

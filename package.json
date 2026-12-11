@@ -1,7 +1,7 @@
 {
   "name": "bot-control-center",
   "productName": "Bot Control Center",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Data-driven control center for game bots with a local AI watchdog (Ollama). By:Sunerhegy",
   "author": "Sunerhegy",

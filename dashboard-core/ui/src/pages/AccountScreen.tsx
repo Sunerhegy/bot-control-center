@@ -11,7 +11,7 @@ import { DebugTab } from '../tabs/DebugTab';
 import { FlowTab } from '../tabs/FlowTab';
 import { HistoryTab } from '../tabs/HistoryTab';
 import { JustPlayTab } from '../tabs/JustPlayTab';
-import { LiveTab } from '../tabs/LiveTab';
+import { LiveTab, QuestionCard } from '../tabs/LiveTab';
 
 export interface AccountCtx {
   game: string;
@@ -64,6 +64,7 @@ export function AccountScreen({ game, account, tab }: { game: string; account: s
     <div className="space-y-6">
       <AccountHeader ctx={ctx} />
       <CompatList issues={acc.compat} />
+      <OpenQuestion ctx={ctx} />
       <Tabs active={active} onChange={(id) => go({ page: 'account', game, account, tab: id })}
         tabs={tabs.map((t) => ({ id: t.id, label: <><Icon name={t.icon} className="text-slate-500" />{t.label}</>, badge: t.id === 'debug' && alertCount ? <Badge tone="red">{alertCount}</Badge> : undefined }))} />
       <div>
@@ -84,6 +85,21 @@ export function useAccountState(ctx: Pick<AccountCtx, 'game' | 'account' | 'acc'
     state: s.states.get(k(ctx.game, ctx.account)) ?? ctx.acc.state,
     connected: s.connected.get(k(ctx.game, ctx.account)) ?? ctx.acc.connected,
   }));
+}
+
+/** Offene Bot-Frage (link.ask) gut sichtbar über allen Tabs. Anker #frage: GameScreen springt hierher. */
+function OpenQuestion({ ctx }: { ctx: AccountCtx }) {
+  const { state } = useAccountState(ctx);
+  const q = state?.question;
+  useEffect(() => {
+    try {
+      if (!q || sessionStorage.getItem('bcc.zurFrage') !== `${ctx.game}/${ctx.account}`) return;
+      sessionStorage.removeItem('bcc.zurFrage');
+    } catch { return; }
+    document.getElementById('frage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [q?.id, ctx.game, ctx.account]);
+  if (!q) return null;
+  return <QuestionCard key={q.id} id="frage" ctx={ctx} q={q} shot={state?.screenshot} title="Der Bot wartet auf deine Antwort" />;
 }
 
 function AccountHeader({ ctx }: { ctx: AccountCtx }) {

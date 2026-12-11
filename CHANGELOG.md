@@ -5,7 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
+- Open bot questions are shown above all tabs of an account, not only in the Live tab, with the latest screenshot next to the question when the bot provides one.
+- Account rows on the game screen show an open question as a link that opens the account and scrolls to the question.
 - README: architecture diagram that shows the watchdog as a separate service that checks the control center and every bot (English and German).
 
 ### Changed

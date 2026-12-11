@@ -38,7 +38,7 @@ export function LiveTab({ ctx }: { ctx: AccountCtx }) {
       </div>
 
       <div className="space-y-4 min-w-0">
-        {state?.question && <QuestionCard ctx={ctx} q={state.question} />}
+        {/* Offene Frage steht für alle Tabs oben im AccountScreen */}
 
         <Card className="p-5 space-y-5">
           <div className="flex items-center gap-4 flex-wrap">
@@ -96,17 +96,30 @@ function Info({ label, value }: { label: string; value: React.ReactNode }) {
   return <div className="min-w-0"><div className="text-xs text-slate-500 mb-1">{label}</div><div className="text-slate-200 truncate">{value}</div></div>;
 }
 
-export function QuestionCard({ ctx, q, caseId }: { ctx: Pick<AccountCtx, 'game' | 'account'>; q: { id: string; text: string; options?: string[] }; caseId?: string }) {
+export function QuestionCard({ ctx, q, caseId, shot, id, title = 'Der Bot fragt' }: {
+  ctx: Pick<AccountCtx, 'game' | 'account'>; q: { id: string; text: string; options?: string[] }; caseId?: string;
+  /** Vault-Pfad eines Screenshots zur Frage (optional). */
+  shot?: string | null; id?: string; title?: string;
+}) {
   const [free, setFree] = useState('');
   const answer = (a: string) => void run(api.answer(ctx.game, ctx.account, q.id, a, caseId), 'Antwort gesendet');
   return (
-    <div className="rounded-xl border border-sky-500/40 bg-sky-950/40 p-5 space-y-3">
-      <div className="text-sm text-sky-200 flex items-center gap-2"><Icon name="question" />Der Bot fragt</div>
-      <div className="text-slate-100">{q.text}</div>
-      <div className="flex flex-wrap gap-2">
-        {(q.options ?? []).map((o) => <Button key={o} variant="primary" onClick={() => answer(o)}>{o}</Button>)}
-        <input type="text" placeholder="eigene Antwort …" value={free} onChange={(e) => setFree(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && free) answer(free); }} />
-        <Button disabled={!free} onClick={() => answer(free)}>Senden</Button>
+    <div id={id} className="rounded-xl border border-sky-500/40 bg-sky-950/40 p-5 scroll-mt-4">
+      <div className={cx('gap-4', shot && 'grid sm:grid-cols-[minmax(0,1fr)_auto]')}>
+        <div className="space-y-3 min-w-0">
+          <div className="text-sm text-sky-200 flex items-center gap-2"><Icon name="question" />{title}</div>
+          <div className="text-slate-100">{q.text}</div>
+          <div className="flex flex-wrap gap-2">
+            {(q.options ?? []).map((o) => <Button key={o} variant="primary" onClick={() => answer(o)}>{o}</Button>)}
+            <input type="text" placeholder="eigene Antwort …" value={free} onChange={(e) => setFree(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && free) answer(free); }} />
+            <Button disabled={!free} onClick={() => answer(free)}>Senden</Button>
+          </div>
+        </div>
+        {shot && (
+          <a href={vaultFileUrl(ctx.game, shot)} target="_blank" rel="noreferrer" title="Screenshot in voller Größe öffnen" className="block justify-self-start">
+            <img src={vaultFileUrl(ctx.game, shot)} alt="Screenshot zur Frage" className="max-h-64 max-w-full sm:max-w-[220px] rounded-lg border border-slate-700 bg-black object-contain" />
+          </a>
+        )}
       </div>
     </div>
   );
