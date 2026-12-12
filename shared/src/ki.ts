@@ -15,9 +15,9 @@ export const KI_AKTIONEN = ['nichts', 'neustart', 'pause', 'weiter', 'modus', 'm
 export type KiAktion = (typeof KI_AKTIONEN)[number];
 
 /** Zusätzliche Aufgaben, die Bots als force_task verstehen, obwohl sie kein Modus-Knoten sind. */
-const EXTRA_AUFGABEN = ['handy_fertig'];
+const EXTRA_AUFGABEN = ['handy_fertig', 'packs_oeffnen', 'draftboard_leeren'];
 /** Knoten, die die KI nie erzwingen darf (Pokal/Ladder, Käufe, Upgrades). */
-const NIE_ERZWINGEN = /ladder|ranked|pokal|troph|kauf|buy|purchase|shop|upgrade|gems?|juwel|premium/i;
+const NIE_ERZWINGEN = /ladder|ranked|pokal|troph|kauf|buy|purchase|shop|upgrade|gems?|juwel|premium|(^|[ _-])pass([ _-]|$)/i;
 
 export function aktiverLoop(vault: Vault, game: string, account: string): ModeLoop | null {
   const s = vault.readSettings(game, account);
@@ -31,6 +31,10 @@ export function aktiverLoop(vault: Vault, game: string, account: string): ModeLo
 export function moeglicheModi(vault: Vault, game: string, account: string): { id: string; label: string }[] {
   const nodes = (aktiverLoop(vault, game, account)?.nodes ?? []) as { id: string; label?: string; kind?: string }[];
   const out = nodes.filter((n) => n.kind === 'mode' || EXTRA_AUFGABEN.includes(n.id)).map((n) => ({ id: n.id, label: n.label ?? n.id }));
+  // dieselben Aufgaben, wenn der Bot sie nur als Knopf (manifest.force_tasks) und nicht als Knoten anbietet
+  for (const f of vault.readManifest(game)?.force_tasks ?? []) {
+    if (EXTRA_AUFGABEN.includes(f.id) && !out.some((x) => x.id === f.id)) out.push({ id: f.id, label: f.label ?? f.id });
+  }
   return out.filter((x) => !NIE_ERZWINGEN.test(`${x.id} ${x.label}`));
 }
 

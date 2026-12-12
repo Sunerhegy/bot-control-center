@@ -5,6 +5,14 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
+// --home=<Ordner>: eigene Konfiguration statt ~/.bot-control-center (z.B. zweites Dashboard neben einer Testinstallation).
+// Muss vor dem Laden von dist/hub.cjs gesetzt sein; Watchdog und Bots erben die Variable.
+const homeArg = process.argv.find((a) => a.startsWith('--home='));
+if (homeArg) {
+  process.env.DASHBOARD_CONTROL_HOME = path.resolve(homeArg.slice('--home='.length));
+  app.setPath('userData', path.join(process.env.DASHBOARD_CONTROL_HOME, 'app'));   // eigene Einzelinstanz-Sperre
+}
+
 const repoRoot = path.resolve(__dirname, '..', '..');
 const hubBundle = path.join(repoRoot, 'dist', 'hub.cjs');
 let started = null;

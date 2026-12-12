@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
+### Added
+- Start option `--home=<folder>`: run the desktop app with its own configuration folder, for example a second dashboard next to a test installation.
+
+### Changed
+- A bot that has already run is not locked when an update adds a setup assistant. "Start over" in the assistant makes the setup mandatory again.
+- The AI supervisor never starts season or battle pass tasks.
+
+### Fixed
+- Chat commands such as "phone done" also work when a bot offers the task only as a button.
+- The displayed dashboard version matches the release.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

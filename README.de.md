@@ -67,6 +67,8 @@ Optionen: `Install.bat -Ziel D:\Apps\BCC` installiert in einen anderen Ordner, `
 
 `%USERPROFILE%\.bot-control-center\config.json`
 
+Für ein zweites Dashboard mit eigenen Daten startest du die App mit `--home=<Ordner>`; in dem Ordner liegt dann ihre `config.json`.
+
 | Einstellung | Standard | Bedeutung |
 |:--|:--|:--|
 | `hub.port` | `4790` | Port des Hubs, der Watchdog nutzt den nächsten |

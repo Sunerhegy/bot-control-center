@@ -32,7 +32,17 @@ export class SetupManager {
     try {
       const d = JSON.parse(fs.readFileSync(this.file(g), 'utf8')) as StatusFile;
       return { schema_version: 1, steps: d.steps ?? {}, completed_at: d.completed_at ?? null };
-    } catch { return { schema_version: 1, steps: {}, completed_at: null }; }
+    } catch { return { schema_version: 1, steps: {}, completed_at: fs.existsSync(this.file(g)) ? null : this.ranBefore(g) }; }
+  }
+
+  /** Bot lief schon, bevor er einen Assistenten bekam (noch keine status.json): gilt als eingerichtet.
+   *  „Erneut durchlaufen“ schreibt status.json und macht die Einrichtung damit wieder Pflicht. */
+  private ranBefore(g: string): string | null {
+    for (const a of this.hub.vault.listAccounts(g)) {
+      const at = this.hub.vault.readState(g, a.id)?.started_at;
+      if (at) return at;
+    }
+    return null;
   }
 
   private write(g: string, d: StatusFile) {

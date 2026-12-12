@@ -10,6 +10,8 @@ import { formatLogLine, parseLogLine } from '../shared/src/logformat';
 import { parseFirstTable } from '../shared/src/markdown';
 import { defaultsFromSchema, evalCondition, getPath, setPath } from '../shared/src/values';
 import { Vault } from '../shared/src/vault';
+import { SetupManager } from '../dashboard-core/server/src/setup';
+import type { Hub } from '../dashboard-core/server/src/hub';
 import type { CompatIssue, LogEntry, SettingsSchema } from '../shared/src/types';
 
 let fails = 0;
@@ -96,6 +98,19 @@ ok(modi.length > 0 && !pruefeEingriff(v, 'demo-game', 'test-haupt', 'modus', 'ru
 const au = auftragMerken(v, 'wenn der Bot hängt, neu starten', 'other-game');
 ok(auftraegeFuer(v, 'other-game', 'main').some((a) => a.id === au.id) && !auftraegeFuer(v, 'demo-game', acc).length, 'Daueraufträge je Spiel');
 ok(auftragLoeschen(v, au.id) && leseAuftraege(v).length === 0, 'Dauerauftrag löschen');
+
+// ---- Einrichtungs-Assistent: ein Bot, der schon lief, wird durch ein Update mit Assistent nicht gesperrt
+const setup = new SetupManager({ vault: v, cfg: { bots_path: tmp } } as unknown as Hub);
+const mitSetup = { ...v.readManifest('demo-game')!, setup: { steps: [{ id: 'a', title: 'A' }] } };
+fs.rmSync(v.p('demo-game', 'setup'), { recursive: true, force: true });
+for (const x of v.listAccounts('demo-game')) fs.rmSync(v.p('demo-game', 'state', `${x.id}.json`), { force: true });
+ok(!setup.isComplete('demo-game', mitSetup), 'Assistent: neuer Bot ist gesperrt');
+fs.mkdirSync(v.p('demo-game', 'state'), { recursive: true });
+fs.writeFileSync(v.p('demo-game', 'state', `${acc}.json`), JSON.stringify({ schema_version: 1, game: 'demo-game', account: acc, status: 'stopped', started_at: new Date().toISOString() }));
+ok(setup.isComplete('demo-game', mitSetup), 'Assistent: Bot, der schon lief, gilt als eingerichtet');
+fs.mkdirSync(v.p('demo-game', 'setup'), { recursive: true });
+fs.writeFileSync(v.p('demo-game', 'setup', 'status.json'), JSON.stringify({ schema_version: 1, steps: {}, completed_at: null }));
+ok(!setup.isComplete('demo-game', mitSetup), 'Assistent: „erneut durchlaufen“ sperrt wieder');
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `\n${fails} Test(s) fehlgeschlagen` : '\nAlle Tests grün');

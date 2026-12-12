@@ -67,6 +67,8 @@ Options: `Install.bat -Ziel D:\Apps\BCC` installs to another folder, `-KeineVerk
 
 `%USERPROFILE%\.bot-control-center\config.json`
 
+To run a second dashboard with its own data, start the app with `--home=<folder>`; the folder holds its `config.json`.
+
 | Setting | Default | Meaning |
 |:--|:--|:--|
 | `hub.port` | `4790` | Port of the hub; the watchdog uses the next one |
