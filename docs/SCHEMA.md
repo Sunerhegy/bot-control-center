@@ -34,6 +34,7 @@ settings_schema: settings-schema.yaml
 data_sources: { cards: data/cards.md, troops: data/troops.md, modes: data/modes.md }
 presets: [just_play]
 force_tasks: [{ id: collect_rewards, label: Belohnungen abholen }]
+quick_start: [{ profile: duell, label: 1 gegen 1 }]   # eigene Startknöpfe je Profil (startet oder wechselt direkt dorthin)
 quick_toggles: [{ key: rewards.aktiv, label: Belohnungen }]   # An/Aus-Schalter im Account-Kopf (Einstellung vom Typ toggle)
 status_metrics: [{ key: trophies, label: Pokale }]
 watchdog: { heartbeat_timeout_s: 35, stuck_after_s: 150, no_progress_after_s: 900, progress_keys: [matches_played] }

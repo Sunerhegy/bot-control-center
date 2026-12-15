@@ -233,6 +233,7 @@ export class Hub {
       }
       case 'restart': {
         const profile = c.profile ?? state?.profile ?? 'custom';
+        if (c.profile) this.setActiveProfile(g, a, c.profile);   // Wechsel per Startknopf: gilt auch für den nächsten Start
         if (conn) conn.ws.close();
         killPid(state?.pid);
         this.patchState(g, a, { status: 'starting', activity: by === 'watchdog' ? 'Neustart durch Watchdog' : 'Neustart', pid: null });

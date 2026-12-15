@@ -17,6 +17,8 @@ export const EN_EXACT: Record<string, string> = {
 
   // Gestaltung 12/2026
   'Start': 'Start',
+  'Läuft gerade': 'Running now',
+  'Wechselt den laufenden Bot in diesen Modus (Neustart)': 'Switches the running bot to this mode (restart)',
   'Stopp': 'Stop',
   'Schema-Fehler': 'Schema error',
   'Emulator-Bild': 'Emulator view',

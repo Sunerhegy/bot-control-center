@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { api, type AccountDetail, type GameDetail } from '../api';
 import { ago, Badge, Button, CompatList, effectiveStatus, ErrorBox, GameIcon, isActive, Loading, run, StatusLight, Tabs, useTick } from '../components/ui';
 import { Icon, type IconName } from '../components/icons';
+import { QuickStart } from '../components/QuickStart';
 import { useAsync } from '../hooks';
 import { k, live, useLive, useVaultReload } from '../live';
 import { go } from '../router';
@@ -154,7 +155,9 @@ function AccountHeader({ ctx }: { ctx: AccountCtx }) {
       </div>
       <div className="ml-auto flex gap-2 flex-wrap">
         {(m.quick_toggles ?? []).filter((t) => !t.accounts || t.accounts.includes(account)).map((t) => <QuickToggle key={t.key} ctx={ctx} t={t} />)}
-        <Button variant="primary" disabled={activeBot} onClick={() => cmd('start')}><Icon name="play" />Start</Button>
+        {m.quick_start?.length
+          ? <QuickStart game={game} account={account} items={m.quick_start} state={state} />
+          : <Button variant="primary" disabled={activeBot} onClick={() => cmd('start')}><Icon name="play" />Start</Button>}
         {state?.status === 'paused'
           ? <Button onClick={() => cmd('resume')} disabled={!connected}><Icon name="play" />Weiter</Button>
           : <Button onClick={() => cmd('pause')} disabled={!connected || !activeBot}><Icon name="pause" />Pause</Button>}

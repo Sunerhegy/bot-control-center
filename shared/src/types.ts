@@ -71,6 +71,8 @@ export interface Manifest {
   settings_schema: string;         // Datei relativ zum Spielordner
   data_sources: Record<string, string>;   // Name -> Datei (z.B. cards -> data/cards.md)
   presets?: string[];              // Preset-Namen, Datei: presets/{game}_{name}.yaml
+  /** Eigene Startknöpfe je Profil (statt des einen „Start“): starten bzw. wechseln direkt in dieses Profil. */
+  quick_start?: { profile: string; label: string; description?: string }[];
   force_tasks?: { id: string; label: string; description?: string }[];
   /** Schalter im Account-Kopf: key = Einstellung vom Typ toggle. Der Bot muss sie bei jedem Profil beachten. accounts = nur dort zeigen. */
   quick_toggles?: { key: string; label: string; description?: string; accounts?: string[] }[];

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { api, type AccountRow, type GameDetail } from '../api';
 import type { GameActionStatus } from '@shared/types';
 import { ago, Badge, Button, Card, CompatList, effectiveStatus, Empty, ErrorBox, Figure, GameIcon, isActive, Loading, run, StatusLight, STATUS, useTick } from '../components/ui';
+import { QuickStart } from '../components/QuickStart';
 import { Icon } from '../components/icons';
 import { useAsync } from '../hooks';
 import { k, live, useLive, useVaultReload } from '../live';
@@ -147,8 +148,10 @@ function AccountRowView({ game, row, detail }: { game: string; row: AccountRow; 
           {metrics.slice(0, 3).map((m) => <Figure key={m.key} label={m.label} value={state?.metrics?.[m.key] ?? '–'} />)}
         </div>
         {row.compat.length > 0 && <Badge tone="amber" title={row.compat.map((c) => c.message).join('\n')}>Schema</Badge>}
-        <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
-          <Button variant="primary" disabled={active} onClick={() => void run(api.command(game, row.meta.id, { action: 'start' }), (r) => r.message)}><Icon name="play" />Start</Button>
+        <div className="flex flex-wrap gap-2" onClick={(e) => e.stopPropagation()}>
+          {detail.manifest.quick_start?.length
+            ? <QuickStart game={game} account={row.meta.id} items={detail.manifest.quick_start} state={state} />
+            : <Button variant="primary" disabled={active} onClick={() => void run(api.command(game, row.meta.id, { action: 'start' }), (r) => r.message)}><Icon name="play" />Start</Button>}
           <Button variant="danger" disabled={!active && st !== 'stale' && st !== 'error'} onClick={() => void run(api.command(game, row.meta.id, { action: 'stop' }), (r) => r.message)}><Icon name="stop" />Stopp</Button>
         </div>
       </div>
