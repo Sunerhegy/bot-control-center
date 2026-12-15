@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { api } from '../api';
 import { Badge, Button, Card, CompatList, Empty, ErrorBox, GameIcon, Loading, run, StatusLight } from '../components/ui';
+import { UpdateButton, UpdateList, useUpdates } from '../components/Updates';
 import { useAsync } from '../hooks';
 import { useLive, useVaultReload } from '../live';
 import { go } from '../router';
@@ -9,6 +10,7 @@ import { go } from '../router';
 export function StartScreen() {
   const { data, error, loading, reload } = useAsync(() => api.bootstrap(), []);
   useVaultReload(reload);
+  const u = useUpdates();
   // Badges live aktualisieren, wenn sich Bot-Status ändert
   useLive((s) => s.version);
   const tick = useLive((s) => [...s.states.values()].map((x) => x.status).join());
@@ -33,8 +35,10 @@ export function StartScreen() {
               <StatusLight status={c.ok ? 'running' : 'waiting'} size="sm" />{labelOf(c.key)}
             </span>
           ))}
+          <UpdateButton busy={u.busy} onClick={() => u.start()} />
         </div>
       </div>
+      <UpdateList u={u} />
 
       {!b.vault_exists && (
         <Card className="p-6 space-y-4">

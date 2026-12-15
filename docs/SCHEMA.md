@@ -27,6 +27,7 @@ icon: "🎮"                  # oder icon.png im Spielordner
 color: "#3b82f6"
 bot:
   protocol_version: 1
+  repo: besitzer/mein-bot             # optional: GitHub-Repo für „Nach Updates suchen“ (sonst <Besitzer des Dashboards>/<id>-bot)
   heartbeat_interval_s: 10
   launch: { command: "{node}", args: ["{bots_path}/…", "--game", "{game}", "--account", "{account}", "--profile", "{profile}"] }
 features: { just_play: true, custom: true, live_control: true, history: true, debug: true, flow: true }

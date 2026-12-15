@@ -2,8 +2,8 @@
 // Der Hub ruft runStartupHooks() bei jedem Start auf. Solange config.distribution.mode === 'local',
 // passiert nichts. Später hier einhängen – ohne den Kern-Code umzubauen:
 //
-//   1. Update-Check des Dashboards (GitHub Releases)           -> checkDashboardUpdate()
-//   2. Update-Check aller installierten Bots (installer.json)  -> checkBotUpdates()
+//   1./2. Update-Suche für Dashboard und Bots: fertig, siehe dashboard-core/server/src/updates.ts (Knopf „Nach Updates suchen“).
+//         checkDashboardUpdate()/checkBotUpdates() wären nur für eine automatische Prüfung beim Start nötig.
 //   3. Erst-Installation: Dashboard + MuMu-Prüfung beim ersten Bot  -> installFirstBot()
 //   4. Weiterer Bot: Dashboard NICHT neu installieren, nur Update-Check + installBotIntoVault()
 import type { AppConfig } from '../../shared/src/types';

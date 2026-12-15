@@ -156,6 +156,13 @@ export async function startServer(opts: { repoRoot: string; port?: number; quiet
     return done;
   });
 
+  // ---------------------------------------------------------------- Update-Suche (GitHub)
+  add('GET', '/api/updates', () => hub.updates.state());
+  add('POST', '/api/updates', (_r, _p, _q, body) => {
+    const b = (body ?? {}) as { id?: string; install?: boolean; dashboard?: boolean };
+    return b.dashboard ? hub.updates.startDashboard() : hub.updates.start({ id: b.id, install: b.install !== false });
+  });
+
   // ---------------------------------------------------------------- Übersetzungen (Umschalter DE/EN)
   // Jeder Bot darf im Vault <spiel>/i18n/<sprache>.json mitliefern: { "Deutscher Text": "English text" }.
   // Die UI legt das über ihr eigenes Wörterbuch (dashboard-core/ui/src/i18n-en.ts).

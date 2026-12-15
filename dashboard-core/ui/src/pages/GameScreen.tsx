@@ -4,6 +4,7 @@ import { api, type AccountRow, type GameDetail } from '../api';
 import type { GameActionStatus } from '@shared/types';
 import { ago, Badge, Button, Card, CompatList, effectiveStatus, Empty, ErrorBox, Figure, GameIcon, isActive, Loading, run, StatusLight, STATUS, useTick } from '../components/ui';
 import { QuickStart } from '../components/QuickStart';
+import { UpdateButton, UpdateList, useUpdates } from '../components/Updates';
 import { Icon } from '../components/icons';
 import { useAsync } from '../hooks';
 import { k, live, useLive, useVaultReload } from '../live';
@@ -12,6 +13,7 @@ import { go, href } from '../router';
 export function GameScreen({ game }: { game: string }) {
   const { data, error, loading, reload } = useAsync(() => api.game(game), [game]);
   useVaultReload(reload, game);
+  const u = useUpdates();
   useEffect(() => { data?.accounts.forEach((a) => { live.seedState(a.state); live.connected.set(k(game, a.meta.id), a.connected); }); }, [data, game]);
 
   if (loading && !data) return <Loading />;
@@ -32,10 +34,12 @@ export function GameScreen({ game }: { game: string }) {
           <p className="text-sm text-slate-400 max-w-3xl">{m.description}</p>
         </div>
         <div className="ml-auto flex gap-2">
+          <UpdateButton busy={u.busy} onClick={() => u.start({ id: game })} />
           <Button variant="primary" onClick={startAll}><Icon name="play" />Alle starten</Button>
           <Button variant="danger" onClick={stopAll}><Icon name="stop" />Alle stoppen</Button>
         </div>
       </div>
+      <UpdateList u={u} game={game} />
       {einrichten && (
         <Card className="p-4 flex flex-wrap items-center gap-4">
           <Icon name="setup" size={18} className="text-sky-400" />

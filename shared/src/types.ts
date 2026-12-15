@@ -45,6 +45,20 @@ export type FileKind =
   | 'data' | 'account' | 'ws' | 'watchdog_case';
 
 // ---------------------------------------------------------------- manifest.yaml
+// ---------------------------------------------------------------- Update-Suche
+export type UpdateStatus = 'checking' | 'current' | 'outdated' | 'updating' | 'updated' | 'own' | 'unknown' | 'error';
+export interface UpdateItem {
+  id: string;                      // Spiel-ID oder "_dashboard"
+  name: string;
+  kind: 'bot' | 'dashboard';
+  repo: string;
+  installed: string | null;
+  latest: string | null;
+  status: UpdateStatus;
+  message: string;
+}
+export interface UpdateState { busy: boolean; checked_at: string | null; items: UpdateItem[] }
+
 export interface Manifest {
   schema_version: SchemaVersion;
   id: string;
@@ -59,6 +73,7 @@ export interface Manifest {
     compatible_schemas?: Partial<Record<FileKind, SchemaVersion[]>>;
     launch?: LaunchSpec;
     heartbeat_interval_s?: number;
+    repo?: string;                 // GitHub-Repo "Besitzer/Name" für die Update-Suche (sonst <Besitzer>/<id>-bot)
   };
   features: {
     just_play?: boolean;

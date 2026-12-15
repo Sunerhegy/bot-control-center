@@ -16,6 +16,7 @@ import type {
 import { defaultsFromSchema, deepMerge } from '../../../shared/src/values';
 import { Vault } from '../../../shared/src/vault';
 import { SetupManager } from './setup';
+import { Updates } from './updates';
 import { VaultWatcher } from './watcher';
 import { WatchdogLink } from './watchdog-link';
 
@@ -36,6 +37,7 @@ export class Hub {
   watcher: VaultWatcher | null = null;
   watchdog: WatchdogLink;
   readonly setup: SetupManager = new SetupManager(this);
+  readonly updates: Updates = new Updates(this);
   private sweepTimer: NodeJS.Timeout | null = null;
 
   constructor(public readonly repoRoot: string) {

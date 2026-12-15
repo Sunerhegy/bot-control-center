@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-15
+
+### Added
+- "Check for updates" button on the start page (all bots) and on every game page (that bot only). It compares the installed files with the latest commit on GitHub and installs new versions of stopped bots. Settings and learned data stay, and a failed update restores the old version.
+- The dashboard can update itself. The new version is built and tested next to the running one, then the app restarts. Running bots keep running.
+- Optional `bot.repo` in the manifest names the GitHub repo of a bot. Without it the dashboard looks for `<owner>/<id>-bot`.
+- A file named `.entwicklung` in the bots folder or in a bot folder marks a development copy that updates never overwrite.
+
 ## [1.4.1] - 2026-12-15
 
 ### Fixed

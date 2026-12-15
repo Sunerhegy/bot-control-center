@@ -20,6 +20,7 @@ Bot Control Center is a Windows desktop app that installs, starts and supervises
 - **Setup assistant.** On the first click, a new bot walks you through what it needs: install MuMu Player, start it, sign in to the Play Store with a live view of the emulator, install the game, create the game account. The bot can only start once every step is done.
 - **Live control.** Start, pause and stop, live view, task flow graph, history, and settings forms built from each bot's YAML schema.
 - **Local AI watchdog (optional).** An Ollama model watches all bots and escalates in four levels: retry, restart, push alert, case for the user. It also answers questions in a chat, including "what do I do next?" during setup.
+- **Updates itself.** "Check for updates" compares the app and every installed bot with GitHub and installs new versions. Your settings and learned data stay, and a failed update restores the old version.
 - **Build your own bot.** `npm run new-bot` creates a bot with installer, uninstaller and setup assistant, for Android, Steam or as an empty template.
 - **German and English.** Switch at the top right. Bots ship their own translations.
 - **Everything local.** No cloud, no account. Data lives as plain files in a vault folder that Obsidian can open.
@@ -99,7 +100,7 @@ bot-control-center/
 ├─ shared/         types, vault access, JSON schemas, Python bot link and setup checks
 ├─ templates/      bot template used by `npm run new-bot`
 ├─ examples/       demo bot with a simulator, no real game needed
-├─ installer/      install.ps1 and uninstall.ps1
+├─ installer/      install.ps1, uninstall.ps1, update.ps1
 ├─ docs/           architecture, bot standard, protocol, guides
 └─ Install.bat
 ```

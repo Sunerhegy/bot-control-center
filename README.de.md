@@ -20,6 +20,7 @@ Bot Control Center ist eine Desktop-App für Windows, die Spiele-Bots installier
 - **Einrichtungs-Assistent.** Beim ersten Klick führt ein neuer Bot durch alles, was er braucht: MuMu Player installieren und starten, im Play Store anmelden (mit Live-Bild aus dem Emulator), Spiel installieren, Spielkonto anlegen. Starten lässt sich der Bot erst, wenn alle Schritte erledigt sind.
 - **Live-Steuerung.** Start, Pause und Stopp, Live-Bild, Ablaufgrafik, Verlauf und Einstellungsformulare, die aus dem YAML-Schema des Bots entstehen.
 - **Lokaler KI-Watchdog (optional).** Ein Ollama-Modell beaufsichtigt alle Bots und eskaliert in vier Stufen: erneut prüfen, Neustart, Push-Meldung, Fall für den Nutzer. Im Chat beantwortet es Fragen, auch „wie geht es weiter?“ während der Einrichtung.
+- **Aktualisiert sich selbst.** „Nach Updates suchen“ vergleicht die App und jeden installierten Bot mit GitHub und spielt neue Versionen ein. Einstellungen und gelernte Daten bleiben, nach einem fehlgeschlagenen Update ist die alte Version wieder da.
 - **Eigene Bots bauen.** `npm run neuer-bot` legt einen Bot mit Installer, Uninstaller und Einrichtungs-Assistent an, für Android, Steam oder als leere Vorlage.
 - **Deutsch und Englisch.** Umschalten oben rechts. Bots bringen ihre eigenen Übersetzungen mit.
 - **Alles lokal.** Keine Cloud, kein Konto. Die Daten liegen als normale Dateien in einem Vault-Ordner, den auch Obsidian öffnen kann.
@@ -99,7 +100,7 @@ bot-control-center/
 ├─ shared/         Typen, Vault-Zugriff, JSON-Schemas, Python-Anbindung und Einrichtungs-Prüfungen
 ├─ templates/      Bot-Vorlage für `npm run neuer-bot`
 ├─ examples/       Demo-Bot mit Simulator, kein echtes Spiel nötig
-├─ installer/      install.ps1 und uninstall.ps1
+├─ installer/      install.ps1, uninstall.ps1, update.ps1
 ├─ docs/           Architektur, Bot-Standard, Protokoll, Anleitungen
 └─ Install.bat
 ```

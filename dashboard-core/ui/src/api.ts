@@ -1,7 +1,7 @@
 // REST-Client zum Hub. Gleich für Desktop (Electron) und Web.
 import type {
   AccountMeta, AppConfig, BotState, CompatIssue, DashboardSchemaFile, DataSet, GameActionStatus, GameSummary, LogEntry,
-  Manifest, ModeLoop, PresetFile, SettingsSchema, SetupView, WatchdogAlert, WatchdogCase,
+  Manifest, ModeLoop, PresetFile, SettingsSchema, SetupView, UpdateState, WatchdogAlert, WatchdogCase,
 } from '@shared/types';
 import type { CommandPayload } from '@shared/protocol';
 
@@ -102,6 +102,8 @@ export const api = {
   resolveCase: (id: string, resolution: string) => req<WatchdogCase>('POST', `/api/watchdog/cases/${enc(id)}/resolve`, { resolution }),
   config: () => req<{ config: AppConfig; checks: ConfigCheck[]; vault_root: string }>('GET', '/api/config'),
   saveConfig: (c: Partial<AppConfig>) => req<{ config: AppConfig; checks: ConfigCheck[] }>('PUT', '/api/config', c),
+  updates: () => req<UpdateState>('GET', '/api/updates'),
+  updatesStart: (b: { id?: string; dashboard?: boolean } = {}) => req<UpdateState>('POST', '/api/updates', b),
   initVault: () => req<{ created: string[]; skipped: string[] }>('POST', '/api/vault/init'),
 };
 

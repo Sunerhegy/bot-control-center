@@ -25,6 +25,7 @@
           "additionalProperties": { "type": "array", "items": { "type": "integer" } }
         },
         "heartbeat_interval_s": { "type": "number", "default": 10 },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$", "description": "GitHub-Repo (Besitzer/Name) für die Update-Suche; ohne Angabe <Besitzer des Dashboards>/<id>-bot" },
         "launch": {
           "type": "object",
           "required": ["command"],

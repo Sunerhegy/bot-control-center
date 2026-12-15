@@ -1,4 +1,6 @@
 // Selbsttest (npm test): prüft Vault-Vorlage, Parser und Schema-Kompatibilität ohne laufende Dienste.
+import crypto from 'node:crypto';
+import { cmpVersion, latestLabel, parseRefs, sameAsTree } from '../dashboard-core/server/src/updates';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -111,6 +113,19 @@ ok(setup.isComplete('demo-game', mitSetup), 'Assistent: Bot, der schon lief, gil
 fs.mkdirSync(v.p('demo-game', 'setup'), { recursive: true });
 fs.writeFileSync(v.p('demo-game', 'setup', 'status.json'), JSON.stringify({ schema_version: 1, steps: {}, completed_at: null }));
 ok(!setup.isComplete('demo-game', mitSetup), 'Assistent: „erneut durchlaufen“ sperrt wieder');
+
+// ---- Update-Suche
+const a40 = 'a'.repeat(40), b40 = 'b'.repeat(40), c40 = 'c'.repeat(40);
+const refs = parseRefs(`001e# service=git-upload-pack\n00000159${a40} HEAD\0multi_ack\n003d${a40} refs/heads/main\n003e${c40} refs/tags/v1.10.0\n0041${a40} refs/tags/v1.10.0^{}\n003e${b40} refs/tags/v1.9.0\n0000`);
+ok(refs?.sha === a40 && refs.tags['v1.10.0'] === a40 && latestLabel(refs) === 'v1.10.0', 'Update: Version aus Git-Verweisen lesen');
+ok(latestLabel({ sha: c40, tags: { 'v1.9.0': b40, 'v1.10.0': a40 } }) === 'v1.10.0+ccccccc', 'Update: Stand nach der letzten Version');
+ok(cmpVersion('1.10.0', 'v1.9.3') > 0 && cmpVersion('v1.4.1', '1.4.1+abc') === 0, 'Update: Versionen vergleichen');
+const bot = path.join(tmp, '_update'); fs.mkdirSync(path.join(bot, 'core'), { recursive: true });
+fs.writeFileSync(path.join(bot, 'main.py'), 'print(1)\r\n'); fs.writeFileSync(path.join(bot, 'core', 'a.py'), 'x = 1\n');
+const blob = (s: string) => crypto.createHash('sha1').update(`blob ${Buffer.byteLength(s)}\0${s}`).digest('hex');
+const baum = [{ path: 'main.py', sha: blob('print(1)\n') }, { path: 'core/a.py', sha: blob('x = 1\n') }, { path: 'installer/x.py', sha: a40 }];
+ok(sameAsTree(bot, baum, 'bot'), 'Update: gleicher Stand trotz anderer Zeilenenden');
+ok(!sameAsTree(bot, [...baum, { path: 'core/neu.py', sha: a40 }], 'bot'), 'Update: fehlende Datei = neue Version');
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `\n${fails} Test(s) fehlgeschlagen` : '\nAlle Tests grün');
