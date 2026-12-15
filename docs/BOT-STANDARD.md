@@ -153,6 +153,8 @@ data_sources: { cards: data/cards.md, modes: data/modes.md }      # Name → Dat
 presets: [just_play]                                              # erstes = Standard
 force_tasks:                                                      # Knöpfe im Live-Tab
   - { id: <id>, label: "<Text>", description: "<optional>" }
+quick_toggles:                                                    # optional: An/Aus-Schalter im Account-Kopf
+  - { key: <einstellung.vom.typ.toggle>, label: "<Text>", accounts: [<optional: nur diese>] }
 status_metrics:                                                   # Kennzahlen (Kopf + Karte)
   - { key: trophies, label: "Pokale", goal_key: trophies_goal }   # goal_key = Ziel aus metrics
 watchdog:

@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
+### Added
+- Quick toggles: a bot can list on/off settings under `quick_toggles` in its manifest. They appear as switches in the account header, change only that one setting and keep the active profile. With `accounts` a switch is shown only for the listed accounts.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added

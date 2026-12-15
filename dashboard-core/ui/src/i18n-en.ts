@@ -167,6 +167,7 @@ export const EN_EXACT: Record<string, string> = {
   'Ja': 'Yes',
   'Nein': 'No',
   'An': 'On',
+  'Belohnungen': 'Rewards',
   'Aus': 'Off',
   '(aus)': '(off)',
 
@@ -396,6 +397,8 @@ export const EN_PATTERNS: [RegExp, string][] = [
   [/^Überwacht Bots über (\S+)/, 'Monitors bots via $1'],
   [/^(\w+): (\d+) Einträge geprüft, nichts Neues$/,'$1: $2 entries checked, nothing new'],
   [/^Alle X /, 'Every X '],
+  [/: An$/, ': On'],
+  [/: Aus$/, ': Off'],
   [/^alle (\d+) (s|min|h)$/, 'every $1 $2'],
   [/^(\d+) Accounts?$/, '$1 accounts'],
   [/^▶ (\d+) läuft$/, '▶ $1 running'],

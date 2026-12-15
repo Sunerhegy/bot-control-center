@@ -72,6 +72,8 @@ export interface Manifest {
   data_sources: Record<string, string>;   // Name -> Datei (z.B. cards -> data/cards.md)
   presets?: string[];              // Preset-Namen, Datei: presets/{game}_{name}.yaml
   force_tasks?: { id: string; label: string; description?: string }[];
+  /** Schalter im Account-Kopf: key = Einstellung vom Typ toggle. Der Bot muss sie bei jedem Profil beachten. accounts = nur dort zeigen. */
+  quick_toggles?: { key: string; label: string; description?: string; accounts?: string[] }[];
   // Spiel-Aktionen: Knopf auf der Spielseite, startet bot.launch mit eigenen args (z.B. ein Event-Modus)
   game_actions?: GameAction[];
   status_metrics?: { key: string; label: string; unit?: string; goal_key?: string }[];

@@ -1,5 +1,5 @@
 // 3. ACCOUNT-DETAIL – Kopf mit Status/Steuerung + Tabs je nach manifest.features.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { api, type AccountDetail, type GameDetail } from '../api';
 import { ago, Badge, Button, CompatList, effectiveStatus, ErrorBox, GameIcon, isActive, Loading, run, StatusLight, Tabs, useTick } from '../components/ui';
 import { Icon, type IconName } from '../components/icons';
@@ -102,6 +102,34 @@ function OpenQuestion({ ctx }: { ctx: AccountCtx }) {
   return <QuestionCard key={q.id} id="frage" ctx={ctx} q={q} shot={state?.screenshot} title="Der Bot wartet auf deine Antwort" />;
 }
 
+/** An/Aus-Schalter aus manifest.quick_toggles: ändert genau eine Einstellung, das aktive Profil bleibt. */
+function QuickToggle({ ctx, t }: { ctx: AccountCtx; t: { key: string; label: string; description?: string } }) {
+  const [busy, setBusy] = useState(false);
+  const { game, account, acc } = ctx;
+  const path = t.key.split('.');
+  const on = path.reduce<unknown>((v, p) => (v as Record<string, unknown> | undefined)?.[p], acc.settings.values) === true;
+  const flip = async () => {
+    setBusy(true);
+    const values = structuredClone(acc.settings.values);
+    let o = values;
+    for (const p of path.slice(0, -1)) o = (o[p] ??= {}) as Record<string, unknown>;
+    o[path[path.length - 1]] = !on;
+    const r = await run(api.saveSettings(game, account, { values, active_profile: acc.settings.active_profile }), `${t.label}: ${on ? 'Aus' : 'An'}`);
+    if (r !== undefined) await ctx.reload();
+    setBusy(false);
+  };
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={t.label} title={t.description} disabled={busy} onClick={() => void flip()}
+      className="inline-flex items-center gap-2.5 h-9 px-3 rounded-lg border hairline bg-slate-900 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-50">
+      <span>{t.label}</span>
+      <span className={`relative w-9 h-5 rounded-full transition-colors ${on ? 'bg-emerald-600' : 'bg-slate-700'}`}>
+        <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${on ? 'translate-x-4' : ''}`} />
+      </span>
+      <span className={`w-7 text-left ${on ? 'text-emerald-300' : 'text-slate-400'}`}>{on ? 'An' : 'Aus'}</span>
+    </button>
+  );
+}
+
 function AccountHeader({ ctx }: { ctx: AccountCtx }) {
   useTick(5000);
   const { game, account, detail, acc } = ctx;
@@ -125,6 +153,7 @@ function AccountHeader({ ctx }: { ctx: AccountCtx }) {
         </div>
       </div>
       <div className="ml-auto flex gap-2 flex-wrap">
+        {(m.quick_toggles ?? []).filter((t) => !t.accounts || t.accounts.includes(account)).map((t) => <QuickToggle key={t.key} ctx={ctx} t={t} />)}
         <Button variant="primary" disabled={activeBot} onClick={() => cmd('start')}><Icon name="play" />Start</Button>
         {state?.status === 'paused'
           ? <Button onClick={() => cmd('resume')} disabled={!connected}><Icon name="play" />Weiter</Button>
