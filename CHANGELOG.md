@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-15
+
 ### Added
 - Start buttons per profile: a bot can list `quick_start` entries in its manifest. Each one starts the bot in that profile, or switches a running bot to it.
 

@@ -1,7 +1,7 @@
 // Schema-Versionierung: welche Versionen versteht DIESER Dashboard-Code?
 import type { CompatIssue, FieldDef, FileKind, Manifest, SettingsSchema } from './types';
 
-export const DASHBOARD_VERSION = '1.3.0';
+export const DASHBOARD_VERSION = '1.4.0';
 export const PROTOCOL_VERSION = 1;
 
 export const SUPPORTED_SCHEMAS: Record<FileKind, number[]> = {
