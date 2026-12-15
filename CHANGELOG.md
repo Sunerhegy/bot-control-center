@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-15
+
+### Fixed
+- The installer failed with "Build failed" when the install path contained a space or an umlaut, for example because of the Windows user name.
+
 ## [1.4.0] - 2026-12-15
 
 ### Added
